@@ -8,45 +8,45 @@ while (string.IsNullOrWhiteSpace(program))
 program = program.Trim();
 
 var totalDistance = 0;
-var waypoints = new []{'r','o','y','g','b','v'};
-var previousInstruction = 'r';
+
+var previousInstruction = Waypoint.Red;
 for (int i = 0; i < program.Length; i++)
 {
     var instruction = program[i];
 
     switch (instruction)
     {
-        case 'r':
-            totalDistance += 6;
+        case Waypoint.Red:
+            totalDistance += Waypoint.ColorCount;
         break;
-        case 'o':
-            if (previousInstruction != 'r')
+        case Waypoint.Orange:
+            if (previousInstruction != Waypoint.Red)
             {
-                totalDistance += 6;
+                totalDistance += Waypoint.ColorCount;
             }
         break;
-        case 'y':
-            if (previousInstruction != 'r' && previousInstruction != 'o')
+        case Waypoint.Yellow:
+            if (previousInstruction != Waypoint.Red && previousInstruction != Waypoint.Orange)
             {
-                totalDistance += 6;
+                totalDistance += Waypoint.ColorCount;
             }
         break;
-        case 'g':
-            if (previousInstruction != 'r' && previousInstruction != 'o' && previousInstruction != 'y')
+        case Waypoint.Green:
+            if (previousInstruction != Waypoint.Red && previousInstruction != Waypoint.Orange && previousInstruction != Waypoint.Yellow)
             {
-                totalDistance += 6;
+                totalDistance += Waypoint.ColorCount;
             }
         break;
-        case 'b':
-            if (previousInstruction == 'b' || previousInstruction == 'v')
+        case Waypoint.Blue:
+            if (previousInstruction == Waypoint.Blue || previousInstruction == Waypoint.Violet)
             {
-                totalDistance += 6;
+                totalDistance += Waypoint.ColorCount;
             }
         break;
-        case 'v':
-            if (previousInstruction == 'v')
+        case Waypoint.Violet:
+            if (previousInstruction == Waypoint.Violet)
             {
-                totalDistance += 6;
+                totalDistance += Waypoint.ColorCount;
             }
         break;
         default:
@@ -54,6 +54,23 @@ for (int i = 0; i < program.Length; i++)
     }
     previousInstruction = instruction;
 }
-totalDistance += Array.IndexOf(waypoints, program.Last());
+totalDistance += Array.IndexOf(Waypoint.Waypoints, program.Last());
 
 Console.WriteLine($"Total distance: {totalDistance}");
+
+class Waypoint
+{
+    public const char Red = 'r';
+
+    public const char Orange ='o';
+    public const char Yellow = 'y';
+    public const char Green = 'g';
+    public const char Blue = 'b';
+    public const char Violet = 'v';
+
+    public static readonly char[] Waypoints = [Red, Orange, Yellow, Green, Blue, Violet];
+    public static int ColorCount
+    {
+        get => Waypoints.Length;
+    }
+}
