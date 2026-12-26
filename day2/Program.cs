@@ -58,6 +58,35 @@ totalDistance += Array.IndexOf(Waypoint.Waypoints, program.Last());
 
 Console.WriteLine($"Total distance: {totalDistance}");
 
+
+var waypoints = program.CountBy(i => i).ToDictionary();
+var colorsSkipped = 0;
+var addDistance = (char color) =>
+{
+    if (!waypoints.ContainsKey(color) || waypoints[color] == 0) {
+        colorsSkipped++;
+        return 0;
+    }
+    
+    var extraDistance = (waypoints[color] - 1) * 6 + 5 - colorsSkipped;
+    colorsSkipped = 0;
+    return extraDistance;
+};
+
+foreach (var w in Waypoint.Waypoints)
+{
+    if (!waypoints.ContainsKey(w)) {}
+}
+var maxDistance = 
+    (waypoints.ContainsKey(Waypoint.Red) ? waypoints[Waypoint.Red] : 0) * 6 + 
+    addDistance(Waypoint.Violet) +
+    addDistance(Waypoint.Blue) + 
+    addDistance(Waypoint.Green) + 
+    addDistance(Waypoint.Yellow) + 
+    addDistance(Waypoint.Orange);
+
+Console.WriteLine($"Max distance: {maxDistance}");
+
 class Waypoint
 {
     public const char Red = 'r';
